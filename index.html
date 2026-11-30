@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>天使园 - 摩尔风版</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="game-stage">
+    <!-- 顶部栏 -->
+    <div class="top-ui">
+      <div class="status-card">
+        <div class="status-title">✨ 我的天使园</div>
+        <div class="status-row"><span>🪙 摩尔豆</span><span id="coins">150</span></div>
+        <div class="status-row"><span>👼 拥有天使</span><span id="angelCount">0</span></div>
+        <div class="status-row"><span>📖 图鉴收集</span><span><span id="codexCount">0</span>/8</span></div>
+      </div>
+
+      <div id="log">在下方购买种子，培育泡泡会轻轻漂浮在神树前！</div>
+    </div>
+
+    <!-- 4个泡泡培育台 -->
+    <div class="bubble-plot" id="plot-0"></div>
+    <div class="bubble-plot" id="plot-1"></div>
+    <div class="bubble-plot" id="plot-2"></div>
+    <div class="bubble-plot" id="plot-3"></div>
+
+    <!-- 底部栏 -->
+    <div class="bottom-ui">
+      <div class="shop" id="shopBar"></div>
+      <button class="book-btn" id="bookBtn" onclick="openCodex()" title="打开天使图鉴与进化书"></button>
+    </div>
+  </div>
+
+  <!-- 双页版图鉴弹窗 -->
+  <div class="codex-overlay" id="codexModal" onclick="handleOverlayClick(event)">
+    <div class="codex-book">
+      <button class="close-btn" onclick="closeCodex()">✕</button>
+      <div class="book-pages">
+
+        <!-- 左半页：天使收集图鉴（每种种子一列） -->
+        <div class="book-page">
+          <div class="page-title">
+            <span>📖 已收集 天使图鉴</span>
+            <span style="font-size:14px; color:#a16e3c;"><span id="modalCount">0</span>/8</span>
+          </div>
+          <img class="page-divider" src="codex-divider.jpg" alt="" />
+          <div class="species-columns" id="codexGrid"></div>
+        </div>
+
+        <!-- 右半页：进化路线分支（左：变异失败 / 右：变异成功） -->
+        <div class="book-page">
+          <div class="page-title">
+            <span>🧬 进化路线（左失败 / 右成功）</span>
+          </div>
+          <img class="page-divider" src="codex-divider.jpg" alt="" />
+          <div class="path-container" id="pathContainer"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
